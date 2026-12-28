@@ -409,9 +409,11 @@ body {
     font-weight: 800;
 }
 
-.leaderboard-table th {
-    color: #344255;
+.leaderboard-table thead th {
+    background-color: #e7eff0;
+    color: #182737 !important;
     font-size: 0.68rem;
+    font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
