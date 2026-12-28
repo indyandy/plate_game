@@ -23,17 +23,24 @@ final class GameService
         return $this->games->start($name);
     }
 
-    /** @return array{game:array<string, mixed>, player:array<string, mixed>} */
-    public function joinGame(string $code, string $nickname, string $homeState): array
+    /** @return array{game:array<string, mixed>, player:array<string, mixed>, rejoined:bool} */
+    public function joinGame(string $code, string $nickname, ?string $homeState, string $pin): array
     {
         $game = $this->games->findActiveByCode($code);
         if ($game === null) {
             throw new InvalidArgumentException('The game code was not found or the game is no longer active.');
         }
 
-        $player = $this->players->register($game['id'], $nickname, $homeState);
+        $player = $this->players->authenticateForGame($game['id'], $nickname, $pin);
+        $rejoined = $player !== null;
+        if ($player === null) {
+            if ($homeState === null || trim($homeState) === '') {
+                throw new InvalidArgumentException('Choose a home state when joining this game for the first time.');
+            }
+            $player = $this->players->register($game['id'], $nickname, $homeState, $pin);
+        }
 
-        return ['game' => $game, 'player' => $player];
+        return ['game' => $game, 'player' => $player, 'rejoined' => $rejoined];
     }
 
     /** @return array<string, mixed> */

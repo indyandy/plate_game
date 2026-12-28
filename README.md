@@ -80,6 +80,9 @@ that already exist. To add a future table, add a matching SQL file under `sql/`
 named after the table (for example, `new_table.sql`) and add it to the ordered
 file list in `install.php` after its dependencies.
 
+Run `php migrate.php` after installing or deploying updates. It applies the
+tracked schema changes for player PIN recovery, including to existing databases.
+
 Run the end-to-end checks against the configured database with
 `php tests/integration.php`. The test wraps its temporary game and player data
 in a transaction and rolls it back when complete.

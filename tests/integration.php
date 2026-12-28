@@ -58,21 +58,40 @@ try {
     $check(count($game->getActiveGames()) > 0, 'Active game listing did not include the new game.');
     $check(count($game->getGames()) > 0, 'Unfiltered game listing did not include the new game.');
 
-    $first = $gameService->joinGame($started['game_code'], 'Alice', 'IN');
-    $second = $gameService->joinGame($started['game_code'], 'Bob', 'TX');
-    $third = $gameService->joinGame($started['game_code'], 'Cara', 'CA');
+    $first = $gameService->joinGame($started['game_code'], 'Alice', 'IN', '1234');
+    $second = $gameService->joinGame($started['game_code'], 'Bob', 'TX', '5678');
+    $third = $gameService->joinGame($started['game_code'], 'Cara', 'CA', '0000');
     $check($first['player']['home_state'] === 'IN', 'Player home state was not normalized.');
+    $check(!$first['rejoined'], 'A new player should not be marked as rejoined.');
+    $check(!array_key_exists('pin_hash', $first['player']), 'Player details must not expose the PIN hash.');
     $check($players->findByNickname($started['id'], 'Alice') !== null, 'Player nickname lookup failed.');
     $check(count($players->getForGame($started['id'])) === 3, 'Game player listing should return three players.');
 
+    $rejoinedAlice = $gameService->joinGame($started['game_code'], 'Alice', null, '1234');
+    $check($rejoinedAlice['rejoined'] && $rejoinedAlice['player']['id'] === $first['player']['id'], 'Correct PIN should restore the existing player.');
     $expectException(
-        static fn () => $gameService->joinGame($started['game_code'], 'Alice', 'IN'),
-        'Duplicate nickname should be rejected.'
+        static fn () => $gameService->joinGame($started['game_code'], 'Alice', null, '9999'),
+        'Incorrect PIN should be rejected.'
     );
     $expectException(
-        static fn () => $gameService->joinGame($started['game_code'], 'Bad State', 'ZZ'),
+        static fn () => $gameService->joinGame($started['game_code'], 'Bad State', 'ZZ', '2468'),
         'Unknown home state should be rejected.'
     );
+
+    for ($attempt = 0; $attempt < 4; $attempt++) {
+        $expectException(
+            static fn () => $gameService->joinGame($started['game_code'], 'Alice', null, '9999'),
+            'Incorrect PIN attempt should be rejected.'
+        );
+    }
+    $expectException(
+        static fn () => $gameService->joinGame($started['game_code'], 'Alice', null, '1234'),
+        'Player should be temporarily locked after five incorrect PIN attempts.'
+    );
+    $temporaryPin = $players->resetPin($first['player']['id']);
+    $check(preg_match('/^[0-9]{4}$/', $temporaryPin) === 1, 'Admin PIN reset should issue four digits.');
+    $resetRejoin = $gameService->joinGame($started['game_code'], 'Alice', null, $temporaryPin);
+    $check($resetRejoin['rejoined'] && $resetRejoin['player']['id'] === $first['player']['id'], 'Reset PIN should restore the existing player.');
 
     $stateEntry = $gameService->selectState($first['player']['id'], 'il');
     $check($stateEntry['state_abbrev'] === 'IL', 'State selection was not normalized.');
@@ -127,7 +146,7 @@ try {
         'Finished game filter should include the ended game.'
     );
     $expectException(
-        static fn () => $gameService->joinGame($started['game_code'], 'New Player', 'NY'),
+        static fn () => $gameService->joinGame($started['game_code'], 'New Player', 'NY', '1357'),
         'Joining a finished game should be rejected.'
     );
     $expectException(
