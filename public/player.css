@@ -122,7 +122,15 @@ body {
 .select select {
     border-color: #cbd7dc;
     border-radius: 0.75rem;
+    background-color: var(--paper);
+    color: var(--ink);
+    color-scheme: light;
     box-shadow: none;
+}
+
+.select select option {
+    background-color: var(--paper);
+    color: var(--ink);
 }
 
 .input:focus,
@@ -241,7 +249,7 @@ body {
     border: 2px dashed rgb(40 95 121 / 25%);
     border-radius: 0.9rem;
     background: var(--mint);
-    color: var(--deep-blue);
+    color: #14394d;
     font-size: 0.68rem;
     font-weight: 800;
     letter-spacing: 0.08em;
@@ -249,6 +257,7 @@ body {
 }
 
 .game-code-badge strong {
+    color: #102f41;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 1.35rem;
     letter-spacing: 0.12em;
@@ -401,7 +410,7 @@ body {
 }
 
 .leaderboard-table th {
-    color: #728093;
+    color: #344255;
     font-size: 0.68rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -410,6 +419,10 @@ body {
 .leaderboard-table td,
 .leaderboard-table th {
     vertical-align: middle;
+}
+
+.leaderboard-table td {
+    color: #243044;
 }
 
 .leaderboard-table tr.is-current-player td {
@@ -435,12 +448,17 @@ body {
 }
 
 .rank-home {
-    color: #718092;
+    color: #4f5f72;
     font-size: 0.75rem;
 }
 
+.rank-name {
+    color: #1c2b3a;
+    font-weight: 700;
+}
+
 .points-cell {
-    color: var(--deep-blue) !important;
+    color: #123d55 !important;
     font-variant-numeric: tabular-nums;
     font-weight: 800;
 }

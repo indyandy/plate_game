@@ -108,7 +108,7 @@ body {
 
 .game-code {
     margin: 0.25rem 0;
-    color: #174a64;
+    color: #102f41;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: clamp(2.8rem, 13vw, 4.4rem);
     font-weight: 900;
