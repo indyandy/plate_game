@@ -1,0 +1,12 @@
+CREATE TABLE players (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    game_id BIGINT UNSIGNED NOT NULL,
+    nickname VARCHAR(32) NOT NULL,
+    home_state CHAR(2) NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT uq_players_game_nickname UNIQUE (game_id, nickname),
+    CONSTRAINT fk_players_game FOREIGN KEY (game_id)
+        REFERENCES games (id) ON DELETE CASCADE,
+    CONSTRAINT fk_players_home_state FOREIGN KEY (home_state)
+        REFERENCES state_capitals (state_abbrev)
+);

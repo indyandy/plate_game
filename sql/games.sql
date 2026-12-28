@@ -1,0 +1,8 @@
+CREATE TABLE games (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    game_code CHAR(5) NOT NULL UNIQUE,
+    game_name VARCHAR(64) NOT NULL,
+    status ENUM('active', 'finished') NOT NULL DEFAULT 'active',
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    finished_at TIMESTAMP NULL DEFAULT NULL
+);

@@ -1,0 +1,344 @@
+:root {
+    --ink: #243044;
+    --paper: #fffdf7;
+    --sky: #dff4f7;
+    --sun: #ffd166;
+    --coral: #f27d72;
+    --mint: #d8f3df;
+    --deep-blue: #285f79;
+}
+
+html {
+    min-height: 100%;
+    background: var(--sky);
+}
+
+body {
+    min-height: 100vh;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at 12% 18%, rgb(255 255 255 / 70%) 0 3px, transparent 4px),
+        radial-gradient(circle at 88% 78%, rgb(255 255 255 / 70%) 0 4px, transparent 5px),
+        linear-gradient(145deg, #dff4f7 0%, #ecf8e8 55%, #fff1d2 100%);
+    background-size: 42px 42px, 58px 58px, auto;
+}
+
+.admin-shell {
+    padding-top: clamp(2rem, 8vh, 5rem);
+}
+
+.admin-container {
+    max-width: 42rem;
+}
+
+.brand-row {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0 auto 1rem;
+    padding-inline: 0.35rem;
+    color: var(--deep-blue);
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+.brand-mark {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border-radius: 0.7rem;
+    background: var(--sun);
+    color: #6a4b00;
+    font-size: 1.25rem;
+}
+
+.admin-tag {
+    margin-left: auto;
+    background: rgb(255 255 255 / 75%);
+    color: var(--deep-blue);
+}
+
+.start-card {
+    padding: clamp(1.4rem, 5vw, 2.75rem);
+    border: 1px solid rgb(40 95 121 / 10%);
+    border-radius: 1.5rem;
+    background: var(--paper);
+    box-shadow: 0 1.2rem 3rem rgb(36 48 68 / 12%);
+}
+
+.eyebrow,
+.result-label,
+.code-label {
+    color: var(--deep-blue);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.start-card .title {
+    margin-top: 0.45rem;
+    color: var(--ink);
+    letter-spacing: -0.04em;
+}
+
+.intro {
+    max-width: 30rem;
+    margin-bottom: 1.8rem;
+    color: #536276;
+    font-size: 1.05rem;
+    line-height: 1.55;
+}
+
+.game-result {
+    margin: 1.5rem 0 1.8rem;
+    padding: 1.25rem;
+    border: 2px dashed rgb(40 95 121 / 25%);
+    border-radius: 1.1rem;
+    background: var(--mint);
+    text-align: center;
+}
+
+.game-result .result-name {
+    margin: 0.35rem 0 1rem;
+    color: var(--ink);
+}
+
+.game-code {
+    margin: 0.25rem 0;
+    color: #174a64;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: clamp(2.8rem, 13vw, 4.4rem);
+    font-weight: 900;
+    letter-spacing: 0.16em;
+    line-height: 1.1;
+    user-select: all;
+}
+
+.result-help {
+    color: #436b58;
+}
+
+.share-link-field {
+    margin: 1rem 0 0;
+    text-align: left;
+}
+
+.share-link-field .label,
+.game-row-share .label {
+    margin-bottom: 0.3rem;
+    color: var(--deep-blue);
+    font-size: 0.75rem;
+}
+
+.share-link-field .input,
+.game-row-share .input {
+    border-color: #cbd7dc;
+    border-radius: 0.65rem;
+    color: #3d5163;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.75rem;
+}
+
+.label {
+    color: var(--ink);
+}
+
+.input {
+    border-color: #cbd7dc;
+    border-radius: 0.8rem;
+    box-shadow: none;
+}
+
+.input:focus {
+    border-color: var(--deep-blue);
+    box-shadow: 0 0 0 0.2rem rgb(40 95 121 / 14%);
+}
+
+.button.is-primary {
+    min-height: 3.3rem;
+    border: 0;
+    border-radius: 0.85rem;
+    background: var(--coral);
+    box-shadow: 0 0.25rem 0 #d46159;
+    color: #351e27;
+    font-weight: 800;
+}
+
+.button.is-primary:hover,
+.button.is-primary:focus-visible {
+    background: #f58d81;
+}
+
+.button.is-primary:active {
+    box-shadow: 0 0.08rem 0 #d46159;
+    transform: translateY(0.17rem);
+}
+
+.action-field {
+    margin-top: 1.5rem;
+}
+
+.games-card {
+    margin-top: 1rem;
+    padding: clamp(1.2rem, 4vw, 1.8rem);
+    border: 1px solid rgb(40 95 121 / 10%);
+    border-radius: 1.25rem;
+    background: var(--paper);
+    box-shadow: 0 0.8rem 2rem rgb(36 48 68 / 9%);
+}
+
+.games-heading,
+.game-row-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+}
+
+.games-heading .title {
+    margin: 0.25rem 0 0;
+    color: var(--ink);
+}
+
+.games-count {
+    background: #edf5f6;
+    color: var(--deep-blue);
+}
+
+.filter-tabs {
+    display: flex;
+    gap: 0.35rem;
+    overflow-x: auto;
+    margin: 1rem 0;
+    padding: 0.25rem;
+    border-radius: 0.85rem;
+    background: #f0f5f4;
+}
+
+.filter-tab {
+    flex: 0 0 auto;
+    padding: 0.55rem 0.8rem;
+    border-radius: 0.65rem;
+    color: #536276;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.filter-tab:hover,
+.filter-tab.is-selected {
+    background: white;
+    color: var(--deep-blue);
+    box-shadow: 0 1px 4px rgb(36 48 68 / 10%);
+}
+
+.game-list {
+    display: grid;
+    gap: 0.7rem;
+}
+
+.game-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem;
+    border: 1px solid #e2ebeb;
+    border-radius: 0.9rem;
+    background: #fff;
+}
+
+.game-row-main {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.game-row-title {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+}
+
+.game-row-title h3 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.status-active {
+    background: #d8f3df;
+    color: #285b43;
+}
+
+.status-finished {
+    background: #edf0f3;
+    color: #596879;
+}
+
+.game-row-code {
+    margin-top: 0.35rem;
+    color: #536276;
+    font-size: 0.85rem;
+}
+
+.game-row-code strong {
+    margin-left: 0.25rem;
+    color: var(--deep-blue);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    letter-spacing: 0.1em;
+}
+
+.game-results-link {
+    display: inline-block;
+    margin-top: 0.55rem;
+    color: var(--deep-blue);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.game-row-date,
+.empty-games {
+    margin-top: 0.25rem;
+    color: #758294;
+    font-size: 0.75rem;
+}
+
+.game-row-share {
+    width: 100%;
+    margin: 0.65rem 0 0;
+}
+
+.game-row-share .control,
+.game-row-share .input {
+    width: 100%;
+}
+
+.end-game-form {
+    flex: 0 0 auto;
+}
+
+.empty-games {
+    padding: 1rem 0;
+    font-size: 0.9rem;
+}
+
+.footer-note {
+    margin-top: 1.25rem;
+    color: #536276;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+@media (max-width: 520px) {
+    .game-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .end-game-form,
+    .end-game-form .button {
+        width: 100%;
+    }
+}

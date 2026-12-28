@@ -1,0 +1,18 @@
+{
+    "name": "plategame/license-plate-game",
+    "description": "A mobile-first license plate road trip game.",
+    "type": "project",
+    "require": {
+        "php": ">=8.2",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "PlateGame\\": "src/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
