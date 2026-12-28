@@ -87,13 +87,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($action === 'join') {
                 $joinCode = strtoupper(trim((string) ($_POST['game_code'] ?? '')));
                 $nickname = trim((string) ($_POST['nickname'] ?? ''));
-                $homeState = (string) ($_POST['home_state'] ?? '');
-                $joined = $service->joinGame($joinCode, $nickname, $homeState);
+                $homeStateValue = (string) ($_POST['home_state'] ?? '');
+                $pin = (string) ($_POST['pin'] ?? '');
+                $joined = $service->joinGame(
+                    $joinCode,
+                    $nickname,
+                    $homeStateValue === '' ? null : $homeStateValue,
+                    $pin
+                );
                 session_regenerate_id(true);
                 $_SESSION['player_id'] = $joined['player']['id'];
                 $_SESSION['game_code'] = $joined['game']['game_code'];
                 $_SESSION['player_csrf_token'] = bin2hex(random_bytes(32));
-                $_SESSION['player_flash'] = ['kind' => 'success', 'message' => 'You’re in. Happy plate spotting!'];
+                $_SESSION['player_flash'] = [
+                    'kind' => 'success',
+                    'message' => $joined['rejoined'] ? 'Welcome back. Your trip is ready.' : 'You’re in. Happy plate spotting!',
+                ];
                 header('Location: ' . $_SERVER['SCRIPT_NAME'], true, 303);
                 exit;
             }
@@ -252,10 +261,20 @@ $scriptPath = $escape($_SERVER['SCRIPT_NAME']);
                     </div>
 
                     <div class="field">
-                        <label class="label" for="home_state">Home state</label>
+                        <label class="label" for="pin">Four-digit PIN</label>
+                        <div class="control">
+                            <input class="input is-medium pin-input" id="pin" name="pin" type="password"
+                                inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4"
+                                autocomplete="off" required>
+                        </div>
+                        <p class="help">Choose a PIN the first time. Reuse it with your nickname to rejoin later.</p>
+                    </div>
+
+                    <div class="field">
+                        <label class="label" for="home_state">Home state <span class="optional-label">(new players)</span></label>
                         <div class="control select is-medium is-fullwidth">
-                            <select id="home_state" name="home_state" required>
-                                <option value="">Choose your state</option>
+                            <select id="home_state" name="home_state">
+                                <option value="">Choose your state if joining for the first time</option>
                                 <?php foreach ($statesList as $state): ?>
                                     <option value="<?= $escape($state['state_abbrev']) ?>">
                                         <?= $escape($state['state_name']) ?>

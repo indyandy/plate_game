@@ -305,6 +305,74 @@ body {
     font-size: 0.75rem;
 }
 
+.pin-reset-notice code {
+    display: inline-block;
+    margin-inline: 0.35rem;
+    padding: 0.2rem 0.45rem;
+    border-radius: 0.4rem;
+    background: #fff;
+    color: #102f41;
+    font-size: 1.05rem;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+}
+
+.pin-reset-notice p {
+    margin-top: 0.35rem;
+}
+
+.admin-player-list {
+    margin-top: 0.8rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid #e8edef;
+}
+
+.admin-player-list h4 {
+    margin-bottom: 0.35rem;
+    color: var(--deep-blue);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.admin-player-list h4 span,
+.admin-no-players {
+    color: #657386;
+    font-weight: 500;
+}
+
+.admin-no-players {
+    font-size: 0.8rem;
+}
+
+.admin-player-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0.45rem 0;
+}
+
+.admin-player-row strong,
+.admin-player-row small {
+    display: block;
+}
+
+.admin-player-row strong {
+    color: var(--ink);
+    font-size: 0.85rem;
+}
+
+.admin-player-row small {
+    color: #657386;
+    font-size: 0.72rem;
+}
+
+.admin-player-row .button {
+    font-size: 0.68rem;
+}
+
 .game-row-share {
     width: 100%;
     margin: 0.65rem 0 0;

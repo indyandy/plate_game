@@ -146,6 +146,16 @@ body {
     text-transform: uppercase;
 }
 
+.pin-input {
+    letter-spacing: 0.35em;
+}
+
+.optional-label {
+    color: #718092;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
 .button.is-primary {
     min-height: 3.2rem;
     border: 0;
