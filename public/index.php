@@ -64,7 +64,7 @@ $formatTimeAgo = static function (string $timestamp): string {
 };
 $scoreLabels = [
     'state_count_points' => 'States found',
-    'adjacent_state_points' => 'State steps',
+    'adjacent_state_points' => 'State connections',
     'capital_distance_points' => 'Capital miles',
     'bonus_points' => 'Bonus points',
 ];
@@ -329,7 +329,7 @@ $scriptPath = $escape($_SERVER['SCRIPT_NAME']);
                                             <?php if ($category === 'state_count_points'): ?>
                                                 One point for each different state you select.
                                             <?php elseif ($category === 'adjacent_state_points'): ?>
-                                                Add the shortest state-to-state steps from your home state to each selected state.
+                                                Add the shortest state-to-state connections from your home state to each selected state.
                                             <?php elseif ($category === 'capital_distance_points'): ?>
                                                 Add the straight-line miles from your home capital to each selected state capital, rounded to the nearest mile.
                                             <?php else: ?>
