@@ -64,7 +64,7 @@ $formatTimeAgo = static function (string $timestamp): string {
 };
 $scoreLabels = [
     'state_count_points' => 'States found',
-    'adjacent_state_points' => 'State steps',
+    'adjacent_state_points' => 'State connections',
     'capital_distance_points' => 'Capital miles',
     'bonus_points' => 'Bonus points',
 ];
@@ -176,6 +176,7 @@ $playerEntries = [];
 $availableStates = [];
 $activeBonuses = [];
 $rankings = [];
+$entryStateDetails = [];
 $statesList = $states->getAll();
 $availableStates = $statesList;
 
@@ -201,6 +202,20 @@ if (isset($_SESSION['player_id'], $_SESSION['game_code'])) {
              WHERE is_active = 1 ORDER BY bonus_name'
         );
         $activeBonuses = $bonusStatement->fetchAll(PDO::FETCH_ASSOC);
+        foreach ($playerEntries as $entry) {
+            if ($entry['entry_type'] !== 'state') {
+                continue;
+            }
+            $state = $states->findByAbbreviation($entry['state_abbrev']);
+            if ($state !== null) {
+                $entryStateDetails[$entry['id']] = [
+                    'state_name' => $state['state_name'],
+                    'capital_name' => $state['capital_name'],
+                    'state_connections' => $states->getDistanceInStates($player['home_state'], $entry['state_abbrev']) ?? 0,
+                    'capital_miles' => $states->getCapitalDistanceMiles($player['home_state'], $entry['state_abbrev']) ?? 0,
+                ];
+            }
+        }
     }
 }
 
@@ -329,7 +344,7 @@ $scriptPath = $escape($_SERVER['SCRIPT_NAME']);
                                             <?php if ($category === 'state_count_points'): ?>
                                                 One point for each different state you select.
                                             <?php elseif ($category === 'adjacent_state_points'): ?>
-                                                Add the shortest state-to-state steps from your home state to each selected state.
+                                                Add the shortest state-to-state connections from your home state to each selected state.
                                             <?php elseif ($category === 'capital_distance_points'): ?>
                                                 Add the straight-line miles from your home capital to each selected state capital, rounded to the nearest mile.
                                             <?php else: ?>
@@ -456,11 +471,30 @@ $scriptPath = $escape($_SERVER['SCRIPT_NAME']);
                             <ul class="entry-list">
                                 <?php foreach ($playerEntries as $entry): ?>
                                     <li>
-                                        <span class="entry-label">
-                                            <?php if ($entry['entry_type'] === 'state'): ?>
-                                                <span class="entry-icon state-icon" aria-hidden="true">✦</span>
-                                                <?= $escape($entry['state_abbrev']) ?> state plate
-                                            <?php else: ?>
+                                        <?php $entryTime = new DateTimeImmutable($entry['created_at']); ?>
+                                        <?php if ($entry['entry_type'] === 'state'): ?>
+                                            <?php $stateDetails = $entryStateDetails[$entry['id']]; ?>
+                                            <details class="trip-entry-details">
+                                                <summary>
+                                                    <span class="entry-label">
+                                                        <span class="entry-icon state-icon" aria-hidden="true">✦</span>
+                                                        <span class="entry-state-link"><?= $escape($stateDetails['state_name']) ?> state plate</span>
+                                                    </span>
+                                                    <time class="entry-time"
+                                                        datetime="<?= $escape($entryTime->format(DateTimeInterface::ATOM)) ?>"
+                                                        title="<?= $escape($entryTime->format('M j, Y g:i a')) ?>">
+                                                        Seen <?= $escape($formatTimeAgo($entry['created_at'])) ?>
+                                                    </time>
+                                                </summary>
+                                                <dl class="state-entry-info">
+                                                    <div><dt>State capital:</dt><dd><?= $escape($stateDetails['capital_name']) ?></dd></div>
+                                                    <div><dt>State connections:</dt><dd><?= $stateDetails['state_connections'] ?> points</dd></div>
+                                                    <div><dt>Capital miles:</dt><dd><?= number_format($stateDetails['capital_miles']) ?> miles (<?= number_format($stateDetails['capital_miles']) ?> points)</dd></div>
+                                                </dl>
+                                            </details>
+                                        <?php else: ?>
+                                            <div class="entry-main">
+                                                <span class="entry-label">
                                                 <span class="entry-icon bonus-icon" aria-hidden="true">★</span>
                                                 <?php
                                                 $bonusName = $entry['bonus_code'];
@@ -472,14 +506,14 @@ $scriptPath = $escape($_SERVER['SCRIPT_NAME']);
                                                 }
                                                 ?>
                                                 <?= $escape($bonusName) ?> bonus
-                                            <?php endif; ?>
-                                        </span>
-                                        <?php $entryTime = new DateTimeImmutable($entry['created_at']); ?>
-                                        <time class="entry-time"
-                                            datetime="<?= $escape($entryTime->format(DateTimeInterface::ATOM)) ?>"
-                                            title="<?= $escape($entryTime->format('M j, Y g:i a')) ?>">
-                                            Seen <?= $escape($formatTimeAgo($entry['created_at'])) ?>
-                                        </time>
+                                                </span>
+                                                <time class="entry-time"
+                                                    datetime="<?= $escape($entryTime->format(DateTimeInterface::ATOM)) ?>"
+                                                    title="<?= $escape($entryTime->format('M j, Y g:i a')) ?>">
+                                                    Seen <?= $escape($formatTimeAgo($entry['created_at'])) ?>
+                                                </time>
+                                            </div>
+                                        <?php endif; ?>
                                         <?php if ($game['status'] === 'active'): ?>
                                             <form method="post" action="<?= $scriptPath ?>">
                                                 <input type="hidden" name="csrf_token" value="<?= $escape($_SESSION['player_csrf_token']) ?>">

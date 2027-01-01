@@ -25,7 +25,7 @@ $code = is_string($codeInput) ? strtoupper(trim($codeInput)) : '';
 $result = $code !== '' ? $leaderboard->getForGameCode($code) : null;
 $scoreLabels = [
     'state_count_points' => 'States found',
-    'adjacent_state_points' => 'State steps',
+    'adjacent_state_points' => 'State connections',
     'capital_distance_points' => 'Capital miles',
     'bonus_points' => 'Bonus points',
 ];
